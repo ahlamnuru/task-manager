@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+  <div class="w-full max-w-xl bg-white rounded-xl shadow-lg p-6">
+    <h1 class="text-3xl font-bold text-center mb-6">Task Manager</h1>
+
+    <form id="taskForm" class="space-y-4">
+      <div>
+        <label class="block font-semibold mb-1">Task Title</label>
+        <input
+          type="text"
+          id="title"
+          placeholder="Enter task title"
+          class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required
+        >
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Description</label>
+        <textarea
+          id="description"
+          rows="3"
+          placeholder="Enter description"
+          class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required
+        ></textarea>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Priority</label>
+        <select
+          id="priority"
+          class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="High">🔴 High</option>
+          <option value="Medium">🟡 Medium</option>
+          <option value="Low">🟢 Low</option>
+        </select>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition"
+      >
+        Add Task
+      </button>
+    </form>
+
+    <h2 class="text-2xl font-bold mt-8 mb-4">Tasks</h2>
+
+    <div id="taskList" class="space-y-4"></div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("taskForm");
+    const taskList = document.getElementById("taskList");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value;
+      const description = document.getElementById("description").value;
+      const priority = document.getElementById("priority").value;
+
+      const task = document.createElement("div");
+
+      let color = "";
+
+      if (priority === "High") {
+        color = "border-red-500";
+      } else if (priority === "Medium") {
+        color = "border-yellow-500";
+      } else {
+        color = "border-green-500";
+      }
+
+      task.className = `border-l-4 ${color} bg-gray-50 rounded-lg p-4 shadow`;
+
+      task.innerHTML = `
+        <h3 class="text-xl font-bold">${title}</h3>
+        <p class="text-gray-600 mt-2">${description}</p>
+        <p class="mt-2"><strong>Priority:</strong> ${priority}</p>
+
+        <div class="mt-4 flex gap-2">
+          <button class="complete bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">
+            Complete
+          </button>
+
+          <button class="delete bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+            Delete
+          </button>
+        </div>
+      `;
+
+      // Complete button
+      task.querySelector(".complete").addEventListener("click", function () {
+        task.classList.toggle("opacity-60");
+        task.querySelector("h3").classList.toggle("line-through");
+      });
+
+      // Delete button
+      task.querySelector(".delete").addEventListener("click", function () {
+        task.remove();
+      });
+
+      // Add task to the bottom
+      taskList.appendChild(task);
+
+      // Clear the form
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
